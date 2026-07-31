@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>How Well Do You Know Manash? 😂</title>
+
+<style>
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(135deg, #667eea, #764ba2);
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   PAGE BOX
+========================= */
+
+.page {
+    width: 92%;
+    max-width: 600px;
+
+    padding: 30px 20px;
+
+    background: rgba(0,0,0,0.25);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.3);
+
+    animation: fadeIn 0.5s ease;
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 27px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+
+    border: none;
+
+    border-radius: 15px;
+
+    padding: 15px 25px;
+
+    margin: 8px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: white;
+
+    color: #333;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+
+button:hover {
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.3);
+}
+
+
+.answer {
+
+    display: block;
+
+    width: 90%;
+
+    max-width: 450px;
+
+    margin: 12px auto;
+}
+
+
+/* =========================
+   HIDDEN
+========================= */
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================
+   MOVING BUTTON
+========================= */
+
+#movingButton {
+
+    position: fixed;
+
+    z-index: 1000;
+}
+
+
+/* =========================
+   LOADING BAR
+========================= */
+
+.loader {
+
+    width: 90%;
+
+    height: 20px;
+
+    background:
+        rgba(255,255,255,0.3);
+
+    border-radius: 20px;
+
+    margin: 25px auto;
+
+    overflow: hidden;
+}
+
+
+.loadingBar {
+
+    height: 100%;
+
+    width: 0%;
+
+    background: white;
+
+    transition: width 3s;
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    h1 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 14px 20px;
+    }
+
+    .page {
+        padding: 25px 15px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =================================================
+     PAGE 1
+================================================= -->
+
+<div class="page" id="page1">
+
+    <h1>
+        😂 HOW WELL DO YOU KNOW MANASH?
+    </h1>
+
+    <p>
+        Welcome to the most unnecessary
+        quiz ever created.
+    </p>
+
+    <p>
+        Let's find out how well you actually
+        know Manash. 👀
+    </p>
+
+    <button onclick="nextPage(2)">
+        START THE QUIZ 😎
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 2
+================================================= -->
+
+<div class="page hidden" id="page2">
+
+    <h2>
+        🥟 Question 1
+    </h2>
+
+    <p>
+        What is Manash's favourite food?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(3)">
+        🍕 Pizza
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(3)">
+        🍔 Burger
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(3)">
+        🥟 Momo
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(3)">
+        🍜 Maggi
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 3
+================================================= -->
+
+<div class="page hidden" id="page3">
+
+    <h2>
+        😴 Question 2
+    </h2>
+
+    <p>
+        What is Manash's favourite hobby?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(4)">
+        🏃 Running
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(4)">
+        🎮 Gaming
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(4)">
+        📚 Studying
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(4)">
+        😴 Sleeping
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 4
+================================================= -->
+
+<div class="page hidden" id="page4">
+
+    <h2>
+        🔍 MANASH BRAIN SCANNER
+    </h2>
+
+    <p id="scanText">
+        Preparing to scan your knowledge
+        about Manash...
+    </p>
+
+    <div class="loader">
+
+        <div class="loadingBar"
+             id="loadingBar">
+        </div>
+
+    </div>
+
+    <p id="result"></p>
+
+    <button id="scanButton"
+            class="hidden"
+            onclick="nextPage(5)">
+        CONTINUE 😂
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 5
+================================================= -->
+
+<div class="page hidden" id="page5">
+
+    <h2>
+        💔 Question 3
+    </h2>
+
+    <p>
+        What is something Manash hates?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(6)">
+        🥦 Broccoli
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(6)">
+        🌧️ Rain
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(6)">
+        💔 Being betrayed
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(6)">
+        🐍 Snakes
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 6
+================================================= -->
+
+<div class="page hidden" id="page6">
+
+    <h2>
+        🧠 Question 4
+    </h2>
+
+    <p>
+        What is Manash's favourite subject?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(7)">
+        ⚡ Electronics
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(7)">
+        📐 Mathematics
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(7)">
+        📚 Nothing 😂
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(7)">
+        🧪 Chemistry
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 7
+================================================= -->
+
+<div class="page hidden" id="page7">
+
+    <h2>
+        😈 Question 5
+    </h2>
+
+    <p>
+        What does Manash love doing?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(8)">
+        🧠 Spoiling your mind
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(8)">
+        📚 Studying 24/7
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(8)">
+        🏃 Running marathons
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(8)">
+        🧹 Cleaning his room
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 8
+================================================= -->
+
+<div class="page hidden" id="page8">
+
+    <h2>
+        ❤️ Question 6
+    </h2>
+
+    <p>
+        What is Manash's dream?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(9)">
+        💰 Becoming a billionaire
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(9)">
+        🚀 Going to Mars
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(9)">
+        ❤️ You 👀
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(9)">
+        🏝️ Living on an island
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 9
+================================================= -->
+
+<div class="page hidden" id="page9">
+
+    <h2>
+        🎬 Question 7
+    </h2>
+
+    <p>
+        Does Manash have ONE favourite movie?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(10)">
+        🎬 Yes, only one
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(10)">
+        🍿 No, he has many
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(10)">
+        📺 He doesn't watch movies
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(10)">
+        😴 He sleeps during movies
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 10
+================================================= -->
+
+<div class="page hidden" id="page10">
+
+    <h2>
+        😎 Question 8
+    </h2>
+
+    <p>
+        What is Manash's flirting ability?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(11)">
+        😍 Professional flirt
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(11)">
+        😂 Can't flirt, but can date
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(11)">
+        💘 Romantic genius
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(11)">
+        🤖 Zero human interaction
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 11
+================================================= -->
+
+<div class="page hidden" id="page11">
+
+    <h2>
+        🎨 Question 9
+    </h2>
+
+    <p>
+        What is Manash's favourite colour?
+    </p>
+
+    <button class="answer"
+            onclick="quizAnswer(12)">
+        🔵 Blue
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(12)">
+        ⚫ Black
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(12)">
+        ❤️ Red
+    </button>
+
+    <button class="answer"
+            onclick="quizAnswer(12)">
+        🤷 He doesn't know yet 😂
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 12
+================================================= -->
+
+<div class="page hidden" id="page12">
+
+    <h2>
+        🏆 FINAL QUESTION
+    </h2>
+
+    <p>
+        After completing this quiz...
+    </p>
+
+    <p>
+        How well do you REALLY know Manash?
+    </p>
+
+    <button class="answer"
+            onclick="finishQuiz()">
+        🧠 I know him very well
+    </button>
+
+    <button class="answer"
+            onclick="finishQuiz()">
+        😂 I just guessed everything
+    </button>
+
+    <button class="answer"
+            onclick="finishQuiz()">
+        😎 Manash is impossible to understand
+    </button>
+
+    <button class="answer"
+            onclick="finishQuiz()">
+        🤔 I need another quiz
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 13
+     RUN-AWAY BUTTON
+================================================= -->
+
+<div class="page hidden" id="page13">
+
+    <h2>
+        🚨 ONE LAST THING
+    </h2>
+
+    <p>
+        You have reached the final stage.
+    </p>
+
+    <p>
+        Click the button to reveal
+        your Manash knowledge score.
+    </p>
+
+    <p>
+        ⚠️ WARNING:
+        The button may not cooperate.
+    </p>
+
+    <button id="movingButton"
+            onclick="nextPage(14)"
+            onmouseover="moveButton()"
+            ontouchstart="moveButton()">
+
+        CLICK ME 😈
+
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     PAGE 14
+     FINAL RESULT
+================================================= -->
+
+<div class="page hidden" id="page14">
+
+    <h1>
+        🎉 CONGRATULATIONS!
+    </h1>
+
+    <p>
+        You survived the Manash Quiz.
+    </p>
+
+    <div class="result">
+
+        🧠 Manash Knowledge:
+        <br>
+        87% Questionable
+
+        <br><br>
+
+        🥟 Momo Knowledge:
+        100%
+
+        <br>
+
+        😴 Sleeping Knowledge:
+        100%
+
+        <br>
+
+        ❤️ Understanding Manash:
+        Still Loading...
+
+        <br><br>
+
+        😂 Seriousness:
+        0%
+
+    </div>
+
+    <h2>
+        Thank you for wasting your time. 😂
+    </h2>
+
+    <button onclick="location.reload()">
+        PLAY AGAIN 🔄
+    </button>
+
+</div>
+
+
+
+<script>
+
+
+/* =================================================
+   PAGE NAVIGATION
+================================================= */
+
+function nextPage(number) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(page) {
+
+            page.classList.add("hidden");
+
+        });
+
+
+    document
+        .getElementById("page" + number)
+        .classList.remove("hidden");
+
+
+    /* Start scanner */
+
+    if (number === 4) {
+
+        startScanner();
+
+    }
+
+
+    /* Start moving button timer */
+
+    if (number === 13) {
+
+        resetMovingButton();
+
+    }
+
+}
+
+
+/* =================================================
+   QUIZ ANSWERS
+================================================= */
+
+function quizAnswer(next) {
+
+    let messages = [
+
+        "Hmm... Interesting choice. 🤔",
+
+        "Manash is judging your answer. 😂",
+
+        "Are you sure about that? 👀",
+
+        "Interesting... very interesting. 😈",
+
+        "The Manash database has recorded this. 🧠"
+
+    ];
+
+
+    let randomMessage =
+        messages[
+            Math.floor(
+                Math.random() *
+                messages.length
+            )
+        ];
+
+
+    alert(randomMessage);
+
+
+    nextPage(next);
+
+}
+
+
+/* =================================================
+   BRAIN SCANNER
+================================================= */
+
+function startScanner() {
+
+    let bar =
+        document.getElementById(
+            "loadingBar"
+        );
+
+
+    let text =
+        document.getElementById(
+            "scanText"
+        );
+
+
+    let result =
+        document.getElementById(
+            "result"
+        );
+
+
+    let button =
+        document.getElementById(
+            "scanButton"
+        );
+
+
+    bar.style.width = "0%";
+
+    result.innerHTML = "";
+
+    button.classList.add("hidden");
+
+
+    setTimeout(function() {
+
+        bar.style.width = "100%";
+
+    }, 100);
+
+
+    setTimeout(function() {
+
+        text.innerHTML =
+            "Scanning complete... 😂";
+
+
+        let results = [
+
+            "🧠 72% Manash knowledge",
+
+            "🧠 51% Manash knowledge",
+
+            "🧠 Surprisingly accurate!",
+
+            "🧠 You probably know Manash",
+
+            "🧠 Brain detected. Congratulations!"
+
+        ];
+
+
+        let random =
+            results[
+                Math.floor(
+                    Math.random() *
+                    results.length
+                )
+            ];
+
+
+        result.innerHTML =
+            random;
+
+
+        button.classList.remove(
+            "hidden"
+        );
+
+
+    }, 3200);
+
+}
+
+
+/* =================================================
+   RUN-AWAY BUTTON
+   STOPS AFTER 3 MINUTES
+================================================= */
+
+let buttonStartTime = 0;
+
+let buttonTimer = null;
+
+
+/* =========================
+   START TIMER
+========================= */
+
+function resetMovingButton() {
+
+    let button =
+        document.getElementById(
+            "movingButton"
+        );
+
+
+    button.style.position =
+        "fixed";
+
+
+    button.style.left =
+        "50%";
+
+
+    button.style.top =
+        "70%";
+
+
+    button.style.transform =
+        "translate(-50%, -50%)";
+
+
+    button.innerHTML =
+        "CLICK ME 😈";
+
+
+    /* Record starting time */
+
+    buttonStartTime =
+        Date.now();
+
+
+    /* Remove previous timer */
+
+    clearInterval(buttonTimer);
+
+
+    /* Start 3-minute timer */
+
+    buttonTimer =
+        setInterval(function() {
+
+
+            let elapsed =
+                Date.now()
+                -
+                buttonStartTime;
+
+
+            /*
+                180000 milliseconds
+                = 3 minutes
+            */
+
+            if (elapsed >= 180000) {
+
+
+                clearInterval(
+                    buttonTimer
+                );
+
+
+                /*
+                    Stop escaping
+                */
+
+                button.onmouseover =
+                    null;
+
+
+                button.ontouchstart =
+                    null;
+
+
+                /*
+                    Change text
+                */
+
+                button.innerHTML =
+                    "OKAY, CLICK ME 😂";
+
+
+                /*
+                    Put it in the center
+                */
+
+                button.style.left =
+                    "50%";
+
+
+                button.style.top =
+                    "70%";
+
+
+                button.style.transform =
+                    "translate(-50%, -50%)";
+
+            }
+
+
+        }, 500);
+
+}
+
+
+/* =========================
+   MOVE BUTTON
+========================= */
+
+function moveButton() {
+
+    let button =
+        document.getElementById(
+            "movingButton"
+        );
+
+
+    /*
+       Check elapsed time
+    */
+
+    let elapsed =
+        Date.now()
+        -
+        buttonStartTime;
+
+
+    /*
+       Don't move after 3 minutes
+    */
+
+    if (elapsed >= 180000) {
+
+        return;
+
+    }
+
+
+    /*
+       Calculate safe area
+    */
+
+    let maxX =
+        window.innerWidth
+        -
+        button.offsetWidth
+        -
+        20;
+
+
+    let maxY =
+        window.innerHeight
+        -
+        button.offsetHeight
+        -
+        20;
+
+
+    /*
+       Generate random position
+    */
+
+    let x =
+        Math.max(
+            10,
+            Math.random() * maxX
+        );
+
+
+    let y =
+        Math.max(
+            10,
+            Math.random() * maxY
+        );
+
+
+    /*
+       Move button
+    */
+
+    button.style.left =
+        x + "px";
+
+
+    button.style.top =
+        y + "px";
+
+
+    button.style.transform =
+        "none";
+
+
+    /*
+       Random funny messages
+    */
+
+    let messages = [
+
+        "TOO SLOW 😂",
+
+        "NOPE 😈",
+
+        "TRY AGAIN 😂",
+
+        "ALMOST! 👀",
+
+        "CATCH ME! 🏃",
+
+        "HAHAHA 😂",
+
+        "YOU CAN'T CATCH ME 😎",
+
+        "NICE TRY 🤣"
+
+    ];
+
+
+    button.innerHTML =
+        messages[
+            Math.floor(
+                Math.random()
+                *
+                messages.length
+            )
+        ];
+
+}
+
+
+/* =================================================
+   FINISH QUIZ
+================================================= */
+
+function finishQuiz() {
+
+    alert(
+        "Your answer has been recorded. 😂"
+    );
+
+
+    nextPage(13);
+
+}
+
+
+/* =================================================
+   KEEP WEBSITE WORKING ON SCREEN RESIZE
+================================================= */
+
+window.addEventListener(
+    "resize",
+    function() {
+
+        /* Website automatically adapts
+           to the new screen size. */
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
